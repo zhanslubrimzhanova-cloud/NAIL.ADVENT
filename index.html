@@ -82,7 +82,7 @@ h1{text-align:center;font-size:clamp(42px,8vw,88px);font-weight:500;letter-spaci
 <script>
 const gifts=[
 ["Старт NAIL ADVENT","Добро пожаловать! Сегодня знакомимся с календарём и выбираем одну цель для своего nail-развития на декабрь."],
-["Первые клиенты","Мини-гайд: где искать первых клиентов и как рассказать о своих услугах без навязчивых продаж."],
+["Первые клиенты","Мини-гайд: где искать первых клиентов и как рассказать о своих услугах без навязчивых продаж.","https://t.me/studiamanicura/579"],
 ["Идеи для Reels","10 идей коротких видео, которые помогут показать твою работу и привлечь внимание потенциальных клиентов."],
 ["Подарок от бренда","Сегодня тебя ждёт сюрприз от партнёра календаря. Открой публикацию дня в Telegram."],
 ["Верни клиента","Шаблоны сообщений, которые помогут мягко напомнить о себе клиентам, давно не записывавшимся."],
@@ -128,6 +128,7 @@ gifts.forEach((gift,i)=>{
   }else{
    document.getElementById("modalTitle").textContent=gift[0];
    document.getElementById("modalText").textContent=gift[1];
+   document.getElementById("modalLink").href=gift[2] || "https://t.me/studiamanicura";
    document.getElementById("modalLink").style.display="inline-block";
   }
   modal.classList.add("show");
