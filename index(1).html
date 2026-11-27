@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#350512">
+<title>NAIL ADVENT — 25 дней подарков</title>
+<style>
+:root{--wine:#350512;--wine2:#57091e;--ruby:#78152d;--gold:#c9a45b;--gold-light:#f3dfa8;--gold-dark:#76501e;--ivory:#fff2d2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ivory);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 18%,#78182f 0,#4b0a1d 38%,#21030b 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(circle,#f4d998 1px,transparent 1.4px);background-size:43px 43px}
+body:after{content:"";position:fixed;inset:12px;pointer-events:none;border:1px solid rgba(211,177,105,.22)}
+.wrap{position:relative;max-width:1120px;margin:auto;padding:38px 22px 60px}
+.topline{text-align:center;color:var(--gold-light);font:10px Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase}
+h1{text-align:center;font-size:clamp(42px,8vw,88px);font-weight:500;letter-spacing:.09em;margin:14px 0 3px;color:var(--gold-light);text-shadow:0 2px 0 #70451e,0 5px 18px #180108}
+.subtitle{text-align:center;color:#f1d9a5;font:11px/1.8 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;margin:12px auto 0;max-width:700px}
+.flourish{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:24px auto 20px}
+.flourish:before,.flourish:after{content:"";height:1px;width:105px;background:linear-gradient(90deg,transparent,var(--gold))}
+.flourish:after{transform:scaleX(-1)}
+.intro{max-width:660px;margin:0 auto 32px;text-align:center;font:13px/1.8 Arial,sans-serif;color:#f4e5c9}
+.calendar-shell{max-width:980px;margin:auto;padding:17px;background:linear-gradient(135deg,rgba(223,190,119,.35),rgba(93,45,22,.15),rgba(223,190,119,.25));border:1px solid rgba(234,205,143,.72);box-shadow:0 22px 65px rgba(0,0,0,.48),inset 0 0 0 4px rgba(35,3,12,.45)}
+.calendar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;align-items:stretch;padding:4px}
+.door{position:relative;isolation:isolate;min-height:145px;border:1px solid #e1c27e;border-radius:3px;color:var(--gold-light);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#7b1730 0%,#4a081b 58%,#2b0410 100%);box-shadow:inset 0 0 0 3px rgba(227,194,122,.14),inset 0 0 22px rgba(0,0,0,.55),0 8px 16px rgba(0,0,0,.32);transition:transform .25s,filter .25s,box-shadow .25s;overflow:hidden}
+.door:before{content:"";position:absolute;inset:7px;border:1px solid rgba(232,205,145,.68);pointer-events:none}
+.door:after{content:"✦";position:absolute;top:13px;right:15px;color:#e7ca87;font-size:12px;text-shadow:0 0 8px #f5d98e}
+.corner{position:absolute;left:14px;top:12px;color:rgba(241,216,159,.7);font-size:11px}
+.num{font-size:clamp(34px,4vw,48px);line-height:1;color:#f6e6bb;text-shadow:0 2px 4px #21020b,0 0 14px rgba(255,222,153,.18)}
+.daylabel{margin-top:10px;font:9px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#e8cf99}
+.door:hover{transform:translateY(-5px);filter:brightness(1.17);box-shadow:inset 0 0 0 3px rgba(227,194,122,.2),0 14px 25px rgba(0,0,0,.48)}
+.door.locked{cursor:default;filter:saturate(.72) brightness(.83)}
+.door.locked:hover{transform:none;filter:saturate(.72) brightness(.83)}
+.door.opened{background:linear-gradient(145deg,#a77b35,#76501f 58%,#42250f)}
+.door.opened .num{color:#fff1c9}
+.door:nth-child(5n+1){min-height:166px}
+.door:nth-child(5n+3){min-height:132px}
+.door:nth-child(7n+2){transform:translateY(9px)}
+.door:nth-child(7n+2):hover{transform:translateY(4px)}
+.door:nth-child(11n+6){min-height:154px}
+.foot{text-align:center;margin:29px auto 0;font:12px/1.8 Arial,sans-serif;color:#ead6b0}
+.foot a{color:var(--gold-light);text-decoration:underline;text-underline-offset:3px}
+.brand{text-align:center;margin-top:22px;color:#c8a96b;font:9px Arial,sans-serif;letter-spacing:.3em}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:rgba(13,0,5,.86);align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
+.modal.show{display:flex}
+.panel{position:relative;width:min(540px,100%);padding:38px 30px 32px;text-align:center;background:linear-gradient(145deg,#78172f,#4b091c 62%,#300511);border:1px solid var(--gold-light);box-shadow:0 25px 90px #000,inset 0 0 0 5px rgba(217,183,111,.13);animation:reveal .42s ease-out}
+.panel:before{content:"";position:absolute;inset:9px;border:1px solid rgba(229,197,132,.6);pointer-events:none}
+.panel:after{content:"✧";position:absolute;top:14px;left:19px;color:var(--gold-light);font-size:20px}
+@keyframes reveal{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.close{position:absolute;right:17px;top:10px;border:0;background:none;color:var(--gold-light);font-size:27px;cursor:pointer;z-index:1}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.34em;color:var(--gold-light);text-transform:uppercase}
+.panel h2{font-size:clamp(25px,5vw,36px);font-weight:500;color:#fff0c4;margin:14px 0}
+.panel p{font:14px/1.8 Arial,sans-serif;color:#f8e9ce;white-space:pre-line}
+.cta{display:inline-block;margin-top:14px;padding:13px 22px;border:1px solid #f5dfa5;color:#3b0714;background:linear-gradient(135deg,#fff0c4,#c99d4d);text-decoration:none;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(max-width:700px){.wrap{padding:30px 12px 45px}.calendar-shell{padding:9px}.calendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.door,.door:nth-child(n){min-height:118px;transform:none}.door:hover{transform:translateY(-3px)}.num{font-size:37px}.subtitle{font-size:9px;letter-spacing:.12em}.intro{font-size:12px}}
+@media(max-width:390px){.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.door,.door:nth-child(n){min-height:126px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topline">The holiday beauty calendar</div>
+  <h1>NAIL ADVENT</h1>
+  <div class="subtitle">25 дней · 25 подарков · новые возможности для твоей nail-карьеры</div>
+  <div class="flourish">✦</div>
+  <p class="intro">Каждый день с 1 по 25 декабря открывай новое окошко: полезные материалы, идеи для продвижения, подарки и сюрпризы от nail-брендов.</p>
+  <section class="calendar-shell"><div class="calendar" id="calendar" aria-label="Адвент-календарь"></div></section>
+  <p class="foot">Новый подарок открывается каждый день в декабре.<br><a href="https://t.me/studiamanicura" target="_blank" rel="noopener">Перейти в Telegram-канал</a></p>
+  <div class="brand">MADE FOR NAIL MASTERS · DECEMBER 2026</div>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="panel">
+    <button class="close" id="close" aria-label="Закрыть">×</button>
+    <div class="eyebrow" id="modalDay">DAY 01</div>
+    <h2 id="modalTitle">Твой подарок</h2>
+    <p id="modalText"></p>
+    <a class="cta" id="modalLink" href="https://t.me/studiamanicura" target="_blank" rel="noopener">Забрать подарок в Telegram</a>
+  </div>
+</div>
+<script>
+const gifts = [
+["Старт NAIL ADVENT","Добро пожаловать! Сегодня знакомимся с календарём и выбираем одну цель для своего nail-развития на декабрь."],
+["Первые клиенты","Мини-гайд: где искать первых клиентов и как рассказать о своих услугах без навязчивых продаж."],
+["Идеи для Reels","10 идей коротких видео, которые помогут показать твою работу и привлечь внимание потенциальных клиентов."],
+["Подарок от бренда","Сегодня тебя ждёт сюрприз от партнёра календаря. Открой публикацию дня в Telegram."],
+["Верни клиента","Шаблоны сообщений, которые помогут мягко напомнить о себе клиентам, давно не записывавшимся."],
+["Фото маникюра","Мини-урок: как снять маникюр аккуратно и привлекательно даже на телефон."],
+["Поиск моделей","Шаблон объявления и подсказки, как найти моделей для портфолио."],
+["Считаем стоимость","Чек-лист расходов, чтобы проверить себестоимость процедуры и не работать в минус."],
+["Подарок от партнёра","Новый сюрприз от nail-бренда — подробности в сегодняшнем посте Telegram."],
+["Проверь профиль","Чек-лист профиля мастера: что должно быть понятно клиенту за первые несколько секунд."],
+["Идеи для Stories","Подборка тем для Stories, чтобы поддерживать контакт с аудиторией и напоминать о записи."],
+["Сотрудничество с брендами","Гайд: как мастеру начать общение с брендами и подготовить предложение о сотрудничестве."],
+["Сервис и общение","Полезные фразы для общения с клиентом до, во время и после процедуры."],
+["Подарок от бренда","Сегодня открываем ещё один подарок от партнёра NAIL ADVENT."],
+["Контент-план","Идеи публикаций, которые помогут не ломать голову над контентом каждый день."],
+["Рабочее место","Чек-лист организации рабочего места мастера: порядок, удобство и впечатление клиента."],
+["Документы мастера","Полезный материал о важных организационных и правовых вопросах работы nail-мастера."],
+["Запись без скидок","Идеи, как мотивировать клиента записаться, не снижая стоимость своих услуг."],
+["Подарок от бренда","Ещё один праздничный сюрприз — загляни в публикацию дня в Telegram."],
+["Средний чек","Чек-лист идей, которые помогут продумать дополнительные услуги и увеличить средний чек."],
+["Колесо фортуны","Идея интерактива для клиентов: как превратить розыгрыш в повод напомнить о записи."],
+["План на январь","Шаблон планирования акций и продвижения на первый месяц нового года."],
+["Бонус для профиля","Небольшая проверка профиля: посмотри на него глазами нового клиента и найди точки роста."],
+["Загляни в клуб","Показываем полезные уроки и материалы клуба для nail-мастеров."],
+["Финальный подарок","Спасибо, что была с нами! Забери финальный подарок и узнай больше о клубе для nail-мастеров."]
+];
+const today=new Date();today.setHours(0,0,0,0);
+const preview=new URLSearchParams(location.search).get("preview")==="1";
+const grid=document.getElementById("calendar");
+gifts.forEach((gift,i)=>{
+ const day=i+1,date=new Date(2026,11,day),unlocked=preview||today>=date;
+ const b=document.createElement("button");b.className="door"+(unlocked?"":" locked");
+ b.innerHTML=`<span class="corner">✧</span><span class="num">${String(day).padStart(2,"0")}</span><span class="daylabel">${unlocked?"Открыть":"Скоро"}</span>`;
+ b.setAttribute("aria-label",`День ${day}${unlocked?", открыть подарок":", пока закрыто"}`);
+ b.addEventListener("click",()=>{
+  document.getElementById("modalDay").textContent=`ДЕНЬ ${String(day).padStart(2,"0")}`;
+  if(!unlocked){document.getElementById("modalTitle").textContent="Это окошко пока закрыто";document.getElementById("modalText").textContent=`Возвращайся ${day} декабря, чтобы открыть новый подарок.`;document.getElementById("modalLink").style.display="none";}
+  else{document.getElementById("modalTitle").textContent=gift[0];document.getElementById("modalText").textContent=gift[1];document.getElementById("modalLink").style.display="inline-block";}
+  document.getElementById("modal").classList.add("show");
+ });
+ grid.appendChild(b);
+});
+document.getElementById("close").addEventListener("click",()=>document.getElementById("modal").classList.remove("show"));
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("show")});
+</script>
+</body>
+</html>
